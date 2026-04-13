@@ -31,8 +31,10 @@ import { LoyaltyTransaction } from './loyalty/loyalty.entity';
     TypeOrmModule.forRoot({
       type: 'postgres',
       url: process.env.DATABASE_URL,
-      entities: [User, Booking, Trip, Promo, Setting, PassengerTrip, PassengerBooking, LoyaltyTransaction],
-      synchronize: true,
+      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      synchronize: process.env.NODE_ENV !== 'production',
+      autoLoadEntities: true,
     }),
     UsersModule,
     AuthModule,
