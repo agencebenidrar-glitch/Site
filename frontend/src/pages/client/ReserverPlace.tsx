@@ -74,7 +74,6 @@ export default function ReserverPlace() {
   const [idNumber, setIdNumber] = useState('');
   const [step, setStep] = useState<'form' | 'payment' | 'success'>('form');
   const [clientSecret, setClientSecret] = useState('');
-  const [bookingId, setBookingId] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -98,7 +97,6 @@ export default function ReserverPlace() {
         seats,
         passengerIdNumber: idNumber || undefined,
       });
-      setBookingId(booking.id);
 
       const { clientSecret: cs } = await createPassengerPaymentIntent(booking.id);
       setClientSecret(cs);

@@ -26,7 +26,6 @@ import ReservationPublique from './pages/public/ReservationPublique';
 
 import VoyagesPersonnesPage from './pages/public/VoyagesPersonnesPage';
 import ReserverPlace from './pages/client/ReserverPlace';
-import MesVoyages from './pages/client/MesVoyages';
 
 const PrivateRoute = ({ children, roles }: { children: ReactElement; roles?: string[] }) => {
   const { isAuthenticated, user } = useAuth();
